@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 
 import { Brand } from "@/components/Brand";
-import { VoiceOrb } from "@/components/VoiceOrb";
+import { Waveform } from "@/components/Waveform";
 import { useVoiceMeter } from "@/lib/useVoiceMeter";
 import { ReplyAudio } from "@/lib/replyAudio";
 import {
@@ -366,7 +366,7 @@ function Conversation() {
       </header>
       <section className="session-body page-width" data-status={status}>
         <div className={hasTurns ? "coach compact" : "coach"}>
-          <VoiceOrb landscape mode={mode} analyser={analyser} />
+          <Waveform mode={mode} analyser={analyser} />
           <div aria-live="polite">
             <h1>{requestingMic ? "Allow microphone access" : caption(status, hasTurns)}</h1>
             {recorder.recording && recorder.voiceActivity.status === "ending" ? (

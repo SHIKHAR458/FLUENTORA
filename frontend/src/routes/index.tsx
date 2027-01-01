@@ -14,7 +14,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { Brand } from "@/components/Brand";
-import { VoiceOrb } from "@/components/VoiceOrb";
+import { Waveform } from "@/components/Waveform";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -117,7 +117,7 @@ function Landing() {
         </header>
 
         <section className="hero">
-          <VoiceOrb landscape />
+          <Waveform />
           <div className="hero-copy">
             <h1>
               Speak with <em>confidence.</em>

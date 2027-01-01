@@ -8,6 +8,7 @@ import {
   Check,
   FileAudio,
   FileVideo,
+  Loader2,
   Mic,
   SpellCheck,
   Upload,
@@ -15,7 +16,6 @@ import {
 } from "lucide-react";
 
 import { Brand } from "@/components/Brand";
-import { VoiceOrb } from "@/components/VoiceOrb";
 import { uploadRecording, summarizeError } from "@/lib/api";
 import { formatDuration, formatWait } from "@/lib/format";
 
@@ -145,7 +145,7 @@ function UploadPage() {
             />
             {progress !== null ? (
               <div className="upload-progress" role="status">
-                <VoiceOrb mode="thinking" />
+                <Loader2 className="animate-spin text-primary" size={36} aria-hidden="true" />
                 <h2>
                   {progress < 100
                     ? "Uploading " + progress + "%"

@@ -192,7 +192,6 @@ function Report({ session, recording }: { session: string | undefined; recording
             }
           />
           <Stat
-            tone="violet"
             label="Grammar"
             value={grammar?.grammar_score ?? null}
             caption={
@@ -202,7 +201,6 @@ function Report({ session, recording }: { session: string | undefined; recording
             }
           />
           <Stat
-            tone="blue"
             label="Vocabulary"
             value={vocabulary?.vocabulary_score ?? null}
             caption={
@@ -213,7 +211,6 @@ function Report({ session, recording }: { session: string | undefined; recording
           />
           {showPronunciation && (
             <Stat
-              tone="pink"
               label="Pronunciation"
               value={pronunciation?.pronunciation_score ?? null}
               caption={
@@ -455,19 +452,9 @@ function Shell({ children }: { children: React.ReactNode }) {
   );
 }
 
-function Stat({
-  label,
-  value,
-  caption,
-  tone = "cyan",
-}: {
-  label: string;
-  value: number | null;
-  caption: string;
-  tone?: string;
-}) {
+function Stat({ label, value, caption }: { label: string; value: number | null; caption: string }) {
   return (
-    <div className="surface score-card" data-tone={tone}>
+    <div className="surface score-card">
       <div className="score-ring">
         <svg viewBox="0 0 80 80" aria-hidden="true">
           <circle
