@@ -177,7 +177,7 @@ function Report({ session, recording }: { session: string | undefined; recording
         {progress && (
           <p
             role="status"
-            className="mt-4 inline-flex items-center gap-2 rounded-full bg-secondary px-4 py-2 text-sm text-muted-foreground"
+            className="mt-4 inline-flex items-center gap-2 rounded-xl bg-secondary px-4 py-2 text-sm text-muted-foreground"
           >
             <Loader2 className="size-4 animate-spin" /> {progress}
           </p>
@@ -536,6 +536,7 @@ function ErrorBanner({ error, className = "" }: { error: ErrorSummary; className
   }
   return (
     <p
+      role="alert"
       className={`rounded-xl border border-destructive/40 bg-destructive/10 px-5 py-3 text-sm text-destructive ${className}`}
     >
       {error.message}

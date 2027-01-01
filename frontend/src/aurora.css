@@ -482,6 +482,7 @@ footer {
     display: none;
   }
   .nav-links.open {
+    box-shadow: var(--shadow-soft);
     display: flex;
     background: var(--card);
     border: 1px solid var(--border);
@@ -495,8 +496,10 @@ footer {
   }
   .nav-links a {
     padding: 14px;
+    border-radius: 8px;
   }
   .menu-toggle {
+    order: 1;
     display: grid;
     place-items: center;
     width: 44px;
@@ -509,7 +512,7 @@ footer {
     font-size: 18px;
   }
   .nav-glass .nav-cta {
-    min-height: 40px;
+    min-height: 44px;
     padding-inline: 14px;
     font-size: 14px;
   }
@@ -638,7 +641,7 @@ footer {
 }
 /* Keep the coach and controls still while the transcript scrolls. */
 .session-page {
-  overflow: clip;
+  overflow: auto;
   height: 100dvh;
   min-height: 540px;
   display: grid;
@@ -649,7 +652,7 @@ footer {
   display: inline-flex;
   align-items: center;
   gap: 0.55em;
-  min-height: 40px;
+  min-height: 44px;
   font-size: var(--link-size);
   color: var(--muted-foreground);
   cursor: pointer;
@@ -681,7 +684,7 @@ footer {
 }
 .pause-mic {
   margin-left: auto;
-  min-height: 42px;
+  min-height: 44px;
   padding-inline: 1em;
   font-size: var(--link-size);
 }
@@ -1014,7 +1017,7 @@ footer {
     font-size: 25px;
   }
   .talk-controls {
-    padding-bottom: 0;
+    padding-bottom: env(safe-area-inset-bottom);
   }
   .transcript-placeholder svg {
     display: none;
@@ -1597,5 +1600,67 @@ footer {
   }
   .metric-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-glass .brand {
+    font-size: 15px;
+  }
+  .landing .hero-art {
+    margin-block: 16px;
+  }
+  .hero-copy {
+    padding-inline: 16px;
+  }
+  .hero-actions a {
+    font-size: 16px;
+  }
+  .inner-page .nav-glass {
+    padding-inline: 12px;
+    gap: 8px;
+  }
+  .talk-controls button:is(.action-button, .glass-button) {
+    padding-inline: 6px;
+  }
+  .score-card h2 {
+    font-size: 18px;
+  }
+  .upload-actions button {
+    min-height: 44px;
+  }
+}
+@media (max-width: 360px) {
+  .session-page .pause-mic {
+    padding-inline: 8px;
+  }
+  .session-page .nav-glass .brand {
+    font-size: 14px;
+  }
+  .skill-row article {
+    padding: 16px;
+    gap: 12px;
+  }
+  .skill-icon {
+    width: 42px;
+  }
+  .report-page .report-cta {
+    padding: 16px;
+  }
+  .report-cta a {
+    max-width: 100%;
+    text-align: center;
+    white-space: normal;
+  }
+}
+@media (forced-colors: active) {
+  .stream-toggle input {
+    appearance: auto;
+  }
+  .stream-toggle input::before {
+    display: none;
+  }
+  .waveform span {
+    background: CanvasText;
   }
 }

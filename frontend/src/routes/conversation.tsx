@@ -502,7 +502,9 @@ function Conversation() {
           <button
             onClick={toggleRecording}
             disabled={blocked}
-            aria-label={recorder.recording ? "Send now" : "Speak hands-free"}
+            aria-label={
+              recorder.recording ? "Send now" : handsFree ? "Hands-free" : "Speak hands-free"
+            }
             className={recorder.recording ? "action-button recording" : "action-button"}
           >
             {recorder.recording ? (

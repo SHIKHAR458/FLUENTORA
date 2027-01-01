@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
   Mic,
   FileChartColumn,
@@ -81,17 +81,31 @@ const questions = [
 ];
 
 function Landing() {
+  const menuButton = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
   return (
     <main
       className="aurora-page landing"
       onKeyDown={(e) => {
-        if (e.key === "Escape") setOpen(false);
+        if (open && e.key === "Escape") {
+          setOpen(false);
+          menuButton.current?.focus();
+        }
       }}
     >
       <div className="landing-intro">
         <header className="nav-glass page-width">
           <Brand />
+          <button
+            ref={menuButton}
+            className="menu-toggle"
+            aria-controls="home-nav"
+            aria-expanded={open}
+            aria-label="Toggle navigation"
+            onClick={() => setOpen(!open)}
+          >
+            {open ? <X /> : <Menu />}
+          </button>
           <nav
             id="home-nav"
             className={open ? "nav-links open" : "nav-links"}
@@ -105,15 +119,6 @@ function Landing() {
           <Link to="/conversation" className="glass-button nav-cta">
             Get started <ArrowUpRight size={16} />
           </Link>
-          <button
-            className="menu-toggle"
-            aria-controls="home-nav"
-            aria-expanded={open}
-            aria-label="Toggle navigation"
-            onClick={() => setOpen(!open)}
-          >
-            {open ? <X /> : <Menu />}
-          </button>
         </header>
 
         <section className="hero">
