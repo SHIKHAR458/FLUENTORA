@@ -325,8 +325,16 @@ function Conversation() {
       const captured = await recorder.flush();
       if (!active.current) return;
       pauseMic();
+      if (!captured) {
+        setError({
+          message: "Nothing was recorded. Tap Speak to retry.",
+          isRateLimited: false,
+          retryAfterSeconds: null,
+        });
+        setEnding(false);
+        return;
+      }
       try {
-        if (!captured) throw new Error("Nothing was recorded. Tap Speak to retry.");
         // Save the final answer before closing, without starting another playback.
         await sendAudioTurn(sessionId, captured.blob, captured.filename);
       } catch (cause) {
@@ -347,7 +355,7 @@ function Conversation() {
       // A session that cannot be closed can still be analysed; the report
       // matters more than the status flag.
     }
-    navigate({ to: "/insights", search: { session: sessionId } });
+    if (active.current) navigate({ to: "/insights", search: { session: sessionId } });
   }, [navigate, sessionId, ending, recorder, pauseMic]);
 
   const busy = ending || requestingMic || status === "thinking" || status === "speaking";

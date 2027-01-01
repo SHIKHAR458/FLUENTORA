@@ -355,6 +355,7 @@ footer {
   border-radius: 14px;
 }
 .text-link {
+  min-height: 44px;
   color: var(--primary);
   font-size: var(--link-size);
   gap: 0.6em;
@@ -736,6 +737,7 @@ footer {
   align-items: center;
 }
 .coach .waveform {
+  flex-shrink: 0;
   --wave-size: clamp(150px, min(18vw, 28svh), 240px);
   width: var(--wave-size);
   height: var(--wave-size);
@@ -953,7 +955,6 @@ footer {
     padding-block: 6px;
   }
   .compact .waveform {
-    flex-shrink: 0;
     --wave-size: clamp(44px, 8svh, 90px);
   }
   .compact h1 {
