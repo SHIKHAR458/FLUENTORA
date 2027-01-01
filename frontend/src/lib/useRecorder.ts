@@ -54,6 +54,7 @@ export type VoiceActivity = { status: VoiceActivityStatus; quietMs: number };
 const IDLE_VOICE_ACTIVITY: VoiceActivity = { status: "unavailable", quietMs: 0 };
 
 export function useRecorder(onTurn: (recording: Recording | null) => void) {
+  const finalTurn = useRef<((audio: Recording | null) => void) | null>(null);
   const generation = useRef(0);
   const recorderRef = useRef<MediaRecorder | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
@@ -69,6 +70,8 @@ export function useRecorder(onTurn: (recording: Recording | null) => void) {
   onTurnRef.current = onTurn;
 
   const release = useCallback(() => {
+    finalTurn.current?.(null);
+    finalTurn.current = null;
     generation.current++;
     const recorder = recorderRef.current;
     if (recorder && recorder.state !== "inactive") recorder.stop();
@@ -103,7 +106,9 @@ export function useRecorder(onTurn: (recording: Recording | null) => void) {
       const blob = new Blob(chunksRef.current, { type: mimeType });
       chunksRef.current = [];
       setRecording(false);
-      onTurnRef.current(blob.size ? { blob, filename: `turn.${extensionFor(mimeType)}` } : null);
+      const deliver = finalTurn.current ?? onTurnRef.current;
+      finalTurn.current = null;
+      deliver(blob.size ? { blob, filename: `turn.${extensionFor(mimeType)}` } : null);
     };
     recorder.stop();
     streamRef.current?.getAudioTracks().forEach((track) => {
@@ -259,5 +264,16 @@ export function useRecorder(onTurn: (recording: Recording | null) => void) {
     }
   }, [release, attachVoiceActivity]);
 
-  return { recording, error, start, stop, release, setError, voiceActivity };
+  // A VAD stop may already be queued. Reuse its onstop instead of clearing the chunks.
+  const flush = useCallback(
+    () =>
+      new Promise<Recording | null>((resolve) => {
+        if (!recorderRef.current) return resolve(null);
+        finalTurn.current = resolve;
+        stop();
+      }),
+    [stop],
+  );
+
+  return { recording, error, start, stop, flush, release, setError, voiceActivity };
 }

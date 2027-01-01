@@ -713,10 +713,13 @@ footer {
   height: 1.1em;
   color: var(--primary);
 }
+.session-page .page-width {
+  max-width: 1280px;
+}
 .session-body {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-template-rows: 1fr auto;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  grid-template-rows: minmax(0, 1fr) auto;
   column-gap: 4%;
   row-gap: clamp(22px, 4.5svh, 56px);
   min-height: 0;
@@ -726,11 +729,19 @@ footer {
   flex-direction: column;
   justify-content: center;
   text-align: center;
-  gap: clamp(30px, 5.5svh, 80px);
+  gap: 16px;
+  align-items: center;
 }
 .coach .waveform {
   --wave-size: clamp(150px, min(18vw, 28svh), 240px);
+  width: var(--wave-size);
   height: var(--wave-size);
+  background: var(--secondary);
+  border-radius: 28%;
+}
+.coach .waveform span {
+  max-height: 76%;
+  width: calc(var(--wave-size) * 0.065);
 }
 .coach h1 {
   font-size: clamp(32px, min(3.6vw, 6svh), 48px);
@@ -748,10 +759,10 @@ footer {
   justify-content: center;
   align-items: center;
   gap: var(--gap);
-  padding-bottom: clamp(28px, 7svh, 112px);
+  padding-bottom: 16px;
 }
 .talk-controls button {
-  min-width: 10.5em;
+  min-width: min(10.5em, 44%);
 }
 .talk-controls .recording {
   background: var(--destructive);
@@ -777,12 +788,19 @@ footer {
   overflow-wrap: anywhere;
 }
 .transcript h2 {
-  font-size: 1.35em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.1em;
   font-weight: 550;
   padding-bottom: 0.75em;
   border-bottom: 1px solid var(--border);
 }
+.transcript h2 svg {
+  color: var(--primary);
+}
 .transcript-placeholder {
+  max-width: 32ch;
   margin: auto;
   padding-block: 1em;
   text-align: center;
@@ -838,7 +856,10 @@ footer {
 .message {
   width: fit-content;
   margin-bottom: 1em;
-  max-width: 88%;
+  max-width: min(88%, 55ch);
+  box-shadow: none;
+  background: var(--background);
+  border: 0;
   border-radius: 1.2em 1.2em 1.2em 0.25em;
   padding: 0.8em 1.15em;
   line-height: 1.55;
@@ -867,7 +888,8 @@ footer {
   gap: 6px;
   padding: 0.4em 0.5em 0.4em 1.25em;
   border: 1px solid var(--input);
-  border-radius: var(--radius);
+  box-shadow: none;
+  border-radius: 16px;
 }
 .message-form:focus-within {
   outline: 2px solid var(--ring);
@@ -882,11 +904,15 @@ footer {
 .message-form input::placeholder {
   color: var(--muted-foreground);
 }
+.message-form button:enabled {
+  background: var(--primary);
+  color: var(--card);
+}
 .message-form button {
   display: grid;
   place-items: center;
-  width: 2.65em;
-  height: 2.65em;
+  width: 44px;
+  height: 44px;
   background: var(--secondary);
   border-radius: 50%;
   color: var(--primary-hover);
@@ -905,7 +931,7 @@ footer {
     grid-template-rows: minmax(0, 1fr) auto auto;
   }
   .coach {
-    gap: clamp(18px, 4svh, 46px);
+    gap: 20px;
   }
   .coach .waveform {
     --wave-size: min(22svh, 40vw);
@@ -924,6 +950,7 @@ footer {
     padding-block: 6px;
   }
   .compact .waveform {
+    flex-shrink: 0;
     --wave-size: clamp(44px, 8svh, 90px);
   }
   .compact h1 {

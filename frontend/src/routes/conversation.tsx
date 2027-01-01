@@ -318,9 +318,26 @@ function Conversation() {
   }, [draft, sessionId, submit, enable, recorder, streaming]);
 
   const finish = useCallback(async () => {
-    if (!sessionId) return;
-    pauseMic();
+    if (!sessionId || ending) return;
     setEnding(true);
+    if (recorder.recording) {
+      setHandsFree(false);
+      const captured = await recorder.flush();
+      if (!active.current) return;
+      pauseMic();
+      try {
+        if (!captured) throw new Error("Nothing was recorded. Tap Speak to retry.");
+        // Save the final answer before closing, without starting another playback.
+        await sendAudioTurn(sessionId, captured.blob, captured.filename);
+      } catch (cause) {
+        setError(summarizeError(cause));
+        setEnding(false);
+        return;
+      }
+      if (!active.current) return;
+    } else {
+      pauseMic();
+    }
     streamAbort.current?.abort();
 
     audioRef.current?.pause();
@@ -331,7 +348,7 @@ function Conversation() {
       // matters more than the status flag.
     }
     navigate({ to: "/insights", search: { session: sessionId } });
-  }, [navigate, sessionId, pauseMic]);
+  }, [navigate, sessionId, ending, recorder, pauseMic]);
 
   const busy = ending || requestingMic || status === "thinking" || status === "speaking";
   const hasTurns = turns.length > 0 || preview.length > 0;
@@ -344,7 +361,7 @@ function Conversation() {
       <header className="page-width nav-glass">
         <Brand />
         {handsFree ? (
-          <button className="glass-button pause-mic" onClick={pauseMic}>
+          <button disabled={ending} className="glass-button pause-mic" onClick={pauseMic}>
             <MicOff /> Pause mic
           </button>
         ) : (
@@ -368,7 +385,13 @@ function Conversation() {
         <div className={hasTurns ? "coach compact" : "coach"}>
           <Waveform mode={mode} analyser={analyser} />
           <div aria-live="polite">
-            <h1>{requestingMic ? "Allow microphone access" : caption(status, hasTurns)}</h1>
+            <h1>
+              {ending
+                ? "Ending your session..."
+                : requestingMic
+                  ? "Allow microphone access"
+                  : caption(status, hasTurns)}
+            </h1>
             {recorder.recording && recorder.voiceActivity.status === "ending" ? (
               <p>
                 Sending in{" "}
@@ -390,7 +413,9 @@ function Conversation() {
           </div>
         </div>
         <div className="transcript">
-          <h2>Live transcript</h2>
+          <h2>
+            <MessagesSquare aria-hidden="true" size={20} /> Live transcript
+          </h2>
           {!hasTurns && status !== "failed" && (
             <div className="transcript-placeholder">
               <MessagesSquare aria-hidden="true" strokeWidth={1.5} />
