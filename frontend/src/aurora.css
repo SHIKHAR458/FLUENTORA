@@ -200,8 +200,42 @@ summary {
   --amplitude: 0.12;
   animation-delay: 400ms;
 }
-.hero .waveform {
-  margin-block: 32px;
+.landing .page-width,
+.landing .hero {
+  max-width: 1216px;
+}
+.landing .nav-glass {
+  box-shadow: none;
+  background: var(--background);
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  padding: 0 0 18px;
+}
+.landing .nav-cta {
+  background: var(--primary);
+  color: var(--card);
+}
+.landing .nav-cta:hover {
+  background: var(--primary-hover);
+}
+.landing .nav-cta svg {
+  color: currentColor;
+}
+.hero-art {
+  width: min(60%, 290px);
+  margin: 24px auto;
+  position: relative;
+  container-type: inline-size;
+}
+.hero-art svg {
+  width: 100%;
+}
+.hero-art .waveform {
+  --wave-size: 22cqw;
+  position: absolute;
+  inset: 42% auto auto 44%;
+  transform: translate(-50%, -50%);
 }
 .hero .waveform span:is(:first-child, :last-child) {
   color: var(--sage);
@@ -227,8 +261,7 @@ summary {
     transform: scaleY(1.65);
   }
 }
-.surface,
-.skill-row {
+.surface {
   border: 1px solid var(--border);
   background: var(--card);
   box-shadow: var(--shadow-soft);
@@ -236,18 +269,18 @@ summary {
 .skill-row {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-radius: var(--panel-radius);
-  padding: clamp(28px, min(2.6vw, 4vh), 56px) 0;
+  gap: 16px;
 }
 .skill-row article {
   display: flex;
   gap: clamp(16px, 1.35vw, 32px);
-  padding-inline: var(--inset);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--panel-radius);
+  padding: clamp(20px, 2vw, 32px);
   --tint: var(--primary);
 }
-.skill-row article + article {
-  border-left: 1px solid var(--border);
-}
+
 .skill-icon {
   width: clamp(52px, 4.2vw, 80px);
   aspect-ratio: 1;
@@ -313,7 +346,13 @@ footer {
 .explainer li span {
   font: var(--body-size) var(--font-mono);
   color: var(--primary);
-  padding-top: 6px;
+  display: grid;
+  place-items: center;
+  background: var(--secondary);
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 14px;
 }
 .text-link {
   color: var(--primary);
@@ -332,16 +371,17 @@ footer {
   padding-block: clamp(18px, 1.35vw, 32px);
   border-bottom: 1px solid var(--border);
 }
-.explainer details:first-child {
-  padding-top: 0;
+.explainer details[open] summary {
+  color: var(--primary);
 }
 .explainer summary {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 10px;
-  font-size: clamp(17px, 1.4vw, 28px);
+  font-size: clamp(17px, 1.4vw, 20px);
   list-style: none;
+  min-height: 44px;
 }
 .explainer summary::-webkit-details-marker {
   display: none;
@@ -358,7 +398,9 @@ footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: clamp(24px, 1.75vw, 42px) var(--inset);
+  padding: 32px 0;
+  gap: 16px;
+  flex-wrap: wrap;
 }
 /* On laptops the intro shares the first screen with the feature strip.
    Let the grid grow when zoom or a short window needs more room. */
@@ -367,7 +409,7 @@ footer {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto 1fr auto;
-    min-height: min(100svh, 74vw);
+    min-height: min(96svh, 900px);
     padding-block: clamp(18px, 2.7svh, 38px);
   }
   .page-width,
@@ -416,9 +458,10 @@ footer {
     width: 1.15em;
     height: 1.15em;
   }
-  .hero .waveform {
+  .hero-art {
     grid-area: 1 / 2;
-    --wave-size: clamp(220px, 21vw, 300px);
+    width: 96%;
+    max-width: 520px;
   }
 }
 @media (max-width: 1023px) {
@@ -514,17 +557,12 @@ footer {
   }
   .skill-row {
     grid-template-columns: 1fr;
-    padding: 4px clamp(18px, 5vw, 28px);
-    border-radius: 24px;
+    gap: 12px;
   }
   .skill-row article {
     flex-direction: row;
     gap: 16px;
-    padding: 24px 0;
-  }
-  .skill-row article + article {
-    border-left: 0;
-    border-top: 1px solid var(--border);
+    padding: 20px;
   }
   .skill-row h2 {
     font-size: 21px;
