@@ -175,7 +175,10 @@ function Report({ session, recording }: { session: string | undefined; recording
         </p>
 
         {progress && (
-          <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-secondary px-4 py-2 text-sm text-muted-foreground">
+          <p
+            role="status"
+            className="mt-4 inline-flex items-center gap-2 rounded-xl bg-secondary px-4 py-2 text-sm text-muted-foreground"
+          >
             <Loader2 className="size-4 animate-spin" /> {progress}
           </p>
         )}
@@ -192,7 +195,6 @@ function Report({ session, recording }: { session: string | undefined; recording
             }
           />
           <Stat
-            tone="violet"
             label="Grammar"
             value={grammar?.grammar_score ?? null}
             caption={
@@ -202,7 +204,6 @@ function Report({ session, recording }: { session: string | undefined; recording
             }
           />
           <Stat
-            tone="blue"
             label="Vocabulary"
             value={vocabulary?.vocabulary_score ?? null}
             caption={
@@ -213,7 +214,6 @@ function Report({ session, recording }: { session: string | undefined; recording
           />
           {showPronunciation && (
             <Stat
-              tone="pink"
               label="Pronunciation"
               value={pronunciation?.pronunciation_score ?? null}
               caption={
@@ -251,14 +251,16 @@ function Report({ session, recording }: { session: string | undefined; recording
               {grammar.issues.map((issue) => (
                 <article key={issue.id} className="surface">
                   <span className="feedback-tag">{readable(issue.category)}</span>
-                  <p className="mt-4 text-muted-foreground line-through decoration-destructive/60">
+                  <p className="original-phrase">
+                    <span className="sr-only">Original sentence </span>
                     {issue.original}
                   </p>
-                  <p className="mt-2 flex items-start gap-2 text-[1.15em] leading-snug">
+                  <p className="corrected-phrase">
+                    <span className="sr-only">Correction </span>
                     <Check className="mt-[.2em] size-[1em] shrink-0 text-accent" />
                     <span>{issue.corrected}</span>
                   </p>
-                  <p className="mt-3 leading-relaxed text-muted-foreground">{issue.explanation}</p>
+                  <p className="explanation">{issue.explanation}</p>
                 </article>
               ))}
             </div>
@@ -287,7 +289,7 @@ function Report({ session, recording }: { session: string | undefined; recording
                   <p className="mt-4 leading-relaxed text-muted-foreground">“{issue.example}”</p>
                   {issue.suggestions.length > 0 && (
                     <p className="mt-4 rounded-xl bg-secondary px-4 py-3">
-                      Try {issue.suggestions.join(" · ")}
+                      <strong>Try</strong> {issue.suggestions.join(" · ")}
                     </p>
                   )}
                   {issue.explanation && (
@@ -455,19 +457,9 @@ function Shell({ children }: { children: React.ReactNode }) {
   );
 }
 
-function Stat({
-  label,
-  value,
-  caption,
-  tone = "cyan",
-}: {
-  label: string;
-  value: number | null;
-  caption: string;
-  tone?: string;
-}) {
+function Stat({ label, value, caption }: { label: string; value: number | null; caption: string }) {
   return (
-    <div className="surface score-card" data-tone={tone}>
+    <div className="surface score-card">
       <div className="score-ring">
         <svg viewBox="0 0 80 80" aria-hidden="true">
           <circle
@@ -511,7 +503,7 @@ function Stat({
 
 function Metric({ label, value }: { label: string; value: string }) {
   return (
-    <div className="surface">
+    <div className="surface metric">
       <p className="text-[.85em] tracking-wide text-muted-foreground uppercase">{label}</p>
       <p className="mt-1 font-mono text-[1.3em] tabular-nums">{value}</p>
     </div>
@@ -526,6 +518,7 @@ function ErrorBanner({ error, className = "" }: { error: ErrorSummary; className
   if (error.isRateLimited) {
     return (
       <div
+        role="alert"
         className={`flex items-start gap-3 rounded-xl border border-border bg-secondary px-5 py-3 text-sm ${className}`}
       >
         <Clock className="mt-0.5 size-4 shrink-0 text-accent" />
@@ -543,6 +536,7 @@ function ErrorBanner({ error, className = "" }: { error: ErrorSummary; className
   }
   return (
     <p
+      role="alert"
       className={`rounded-xl border border-destructive/40 bg-destructive/10 px-5 py-3 text-sm text-destructive ${className}`}
     >
       {error.message}

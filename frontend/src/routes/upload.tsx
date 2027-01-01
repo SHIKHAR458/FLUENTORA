@@ -5,9 +5,10 @@ import {
   ArrowRight,
   AudioLines,
   BookOpen,
-  Check,
+  ShieldCheck,
   FileAudio,
   FileVideo,
+  Loader2,
   Mic,
   SpellCheck,
   Upload,
@@ -15,7 +16,6 @@ import {
 } from "lucide-react";
 
 import { Brand } from "@/components/Brand";
-import { VoiceOrb } from "@/components/VoiceOrb";
 import { uploadRecording, summarizeError } from "@/lib/api";
 import { formatDuration, formatWait } from "@/lib/format";
 
@@ -145,12 +145,15 @@ function UploadPage() {
             />
             {progress !== null ? (
               <div className="upload-progress" role="status">
-                <VoiceOrb mode="thinking" />
+                <Loader2 className="animate-spin text-primary" size={36} aria-hidden="true" />
                 <h2>
                   {progress < 100
                     ? "Uploading " + progress + "%"
                     : "Extracting and transcribing audio…"}
                 </h2>
+                {progress < 100 && (
+                  <progress aria-label="Recording upload" max={100} value={progress} />
+                )}
                 <p>
                   {progress < 100
                     ? "Keep this page open."
@@ -182,7 +185,7 @@ function UploadPage() {
                   <Upload aria-hidden="true" />
                 </span>
                 <h2>Drop a video or audio file here</h2>
-                <p>MP4, WebM, MP3, WAV, M4A or OGG</p>
+                <p className="file-formats">MP4, WebM, MP3, WAV, M4A or OGG</p>
                 <button
                   type="button"
                   className="action-button"
@@ -197,7 +200,7 @@ function UploadPage() {
                 <div className="file-info">
                   {video ? <FileVideo /> : <FileAudio />}
                   <div>
-                    <strong>{file.name}</strong>
+                    <strong title={file.name}>{file.name}</strong>
                     <p>
                       {(file.size / 1e6).toFixed(2)} MB ·{" "}
                       {duration === null ? "Duration checked on upload" : formatDuration(duration)}
@@ -282,7 +285,7 @@ function UploadPage() {
           </section>
         </div>
         <div className="upload-privacy">
-          <Check />
+          <ShieldCheck aria-hidden="true" />
           <p>
             Selecting a file only previews it here. When you analyze it, FLUENTORA sends extracted
             audio and text to Groq and discards the media. We keep the transcript, word timings and

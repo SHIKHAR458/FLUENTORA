@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef } from "react";
 
-// Keep audio samples in the browser. The canvas reads the current analyser
+// Keep audio samples in the browser. The waveform reads the current analyser
 // directly, so sound levels never cause the transcript to re-render.
 export function useVoiceMeter() {
   const context = useRef<AudioContext | null>(null);

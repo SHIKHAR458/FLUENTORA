@@ -3,8 +3,6 @@
 @import "tw-animate-css";
 @import "./aurora.css";
 
-@custom-variant dark (&:is(.dark *));
-
 @theme inline {
   --font-display: var(--font-display);
   --font-sans: var(--font-sans);
@@ -37,19 +35,6 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-ring-offset-background: var(--background);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
 }
 
 :root {
@@ -58,42 +43,31 @@
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
-  --background: oklch(0.137 0.032 272);
-  --foreground: oklch(0.97 0.003 260);
-  --card: oklch(0.215 0.048 274);
-  --card-foreground: oklch(0.97 0.003 260);
-  --popover: oklch(0.215 0.048 274);
-  --popover-foreground: oklch(0.97 0.003 260);
-  --primary: oklch(0.57 0.21 286);
-  --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.29 0.051 274);
-  --secondary-foreground: oklch(0.97 0.003 260);
-  --muted: oklch(0.22 0.005 260);
-  --muted-foreground: oklch(0.755 0.035 271);
-  --accent: oklch(0.82 0.11 211);
-  --accent-foreground: oklch(0.16 0.03 165);
-  --destructive: oklch(0.76 0.145 14);
-  --destructive-foreground: oklch(0.97 0.01 95);
-  --border: oklch(1 0 0 / 11%);
-  --input: oklch(1 0 0 / 14%);
-  --ring: oklch(0.82 0.11 211);
-  --chart-1: oklch(0.82 0.11 211);
-  --chart-2: oklch(0.97 0.003 260);
-  --chart-3: oklch(0.755 0.035 271);
-  --chart-4: oklch(0.45 0.006 260);
-  --chart-5: oklch(0.62 0.19 25);
-  --sidebar: oklch(0.215 0.048 274);
-  --sidebar-foreground: oklch(0.97 0.003 260);
-  --sidebar-primary: oklch(0.82 0.11 211);
-  --sidebar-primary-foreground: oklch(0.16 0.03 165);
-  --sidebar-accent: oklch(0.29 0.051 274);
-  --sidebar-accent-foreground: oklch(0.97 0.003 260);
-  --sidebar-border: oklch(1 0 0 / 11%);
-  --sidebar-ring: oklch(0.82 0.11 211);
-
-  --shadow-glow:
-    0 0 0 1px oklch(0.82 0.11 211 / 0.3), 0 20px 50px -22px oklch(0.82 0.11 211 / 0.45);
-  --shadow-soft: 0 20px 50px -28px oklch(0 0 0 / 0.85);
+  --background: #f9f8f6;
+  --foreground: #1f2421;
+  --card: #ffffff;
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: #3d6b59;
+  --primary-hover: #305746;
+  --primary-foreground: #ffffff;
+  --secondary: #eaf1ec;
+  --secondary-foreground: var(--primary-hover);
+  --muted: var(--secondary);
+  --muted-foreground: #646e68;
+  --sage: #7ba08d;
+  /* Use the darker green for small text and controls on paper. */
+  --accent: var(--primary);
+  --accent-foreground: var(--primary-foreground);
+  --destructive: #b44343;
+  --destructive-foreground: #ffffff;
+  --warning: #91651e;
+  --border: #e2e6e2;
+  --input: var(--muted-foreground);
+  --ring: var(--primary);
+  --panel-radius: 18px;
+  --shadow-soft: 0 2px 8px rgb(31 36 33 / 4%);
 }
 
 @layer base {
@@ -116,7 +90,7 @@
   h2,
   h3 {
     font-family: var(--font-display);
-    font-weight: 500;
+    font-weight: 600;
     letter-spacing: -0.02em;
   }
 }

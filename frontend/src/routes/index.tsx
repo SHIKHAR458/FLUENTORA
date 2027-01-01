@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
   Mic,
   FileChartColumn,
@@ -14,7 +14,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { Brand } from "@/components/Brand";
-import { VoiceOrb } from "@/components/VoiceOrb";
+import { Waveform } from "@/components/Waveform";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -81,17 +81,31 @@ const questions = [
 ];
 
 function Landing() {
+  const menuButton = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
   return (
     <main
       className="aurora-page landing"
       onKeyDown={(e) => {
-        if (e.key === "Escape") setOpen(false);
+        if (open && e.key === "Escape") {
+          setOpen(false);
+          menuButton.current?.focus();
+        }
       }}
     >
       <div className="landing-intro">
         <header className="nav-glass page-width">
           <Brand />
+          <button
+            ref={menuButton}
+            className="menu-toggle"
+            aria-controls="home-nav"
+            aria-expanded={open}
+            aria-label="Toggle navigation"
+            onClick={() => setOpen(!open)}
+          >
+            {open ? <X /> : <Menu />}
+          </button>
           <nav
             id="home-nav"
             className={open ? "nav-links open" : "nav-links"}
@@ -105,19 +119,46 @@ function Landing() {
           <Link to="/conversation" className="glass-button nav-cta">
             Get started <ArrowUpRight size={16} />
           </Link>
-          <button
-            className="menu-toggle"
-            aria-controls="home-nav"
-            aria-expanded={open}
-            aria-label="Toggle navigation"
-            onClick={() => setOpen(!open)}
-          >
-            {open ? <X /> : <Menu />}
-          </button>
         </header>
 
         <section className="hero">
-          <VoiceOrb landscape />
+          <div className="hero-art" aria-hidden="true">
+            <svg viewBox="0 0 480 360" fill="none">
+              <path
+                fill="var(--secondary)"
+                d="M70 245C-4 142 108 31 241 34c123 2 217 69 193 180-28 125-268 165-364 31Z"
+              />
+              <g stroke="var(--sage)" strokeWidth="3" strokeLinecap="round">
+                <path d="M86 202Q58 150 34 130M393 291q24-55 61-79" />
+                <path
+                  fill="var(--sage)"
+                  d="M57 154Q17 148 18 110Q50 115 57 154M68 170Q42 181 22 159Q42 153 68 170M69 167Q49 129 69 112Q81 136 69 167M418 249Q393 213 422 192Q434 208 418 249M409 266Q438 238 468 250Q447 280 409 266M436 231Q439 191 468 185Q472 214 436 231"
+                />
+              </g>
+              <path
+                fill="var(--card)"
+                stroke="var(--sage)"
+                strokeWidth="2"
+                d="M140 54h142a65 65 0 0 1 65 65v66a65 65 0 0 1-65 65h-99l-64 38 10-39a65 65 0 0 1-54-64v-66a65 65 0 0 1 65-65Z"
+              />
+              <path
+                fill="var(--primary)"
+                d="M297 196h62a55 55 0 0 1 55 55v1a55 55 0 0 1-35 51l7 27-43-23h-46a55 55 0 0 1 0-111Z"
+              />
+              <g fill="var(--card)">
+                {[300, 328, 356].map((cx) => (
+                  <circle key={cx} cx={cx} cy="252" r="7" />
+                ))}
+              </g>
+              <path
+                stroke="var(--primary)"
+                strokeWidth="5"
+                strokeLinecap="round"
+                d="m352 67 13-23m7 39 22-13m-13 36 22-1"
+              />
+            </svg>
+            <Waveform />
+          </div>
           <div className="hero-copy">
             <h1>
               Speak with <em>confidence.</em>
