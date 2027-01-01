@@ -1284,6 +1284,9 @@ footer {
     padding-inline: 1.25em;
   }
 }
+.upload-page .page-width {
+  max-width: 1120px;
+}
 .upload-content {
   padding-block: clamp(28px, 4.6svh, 76px);
   color: var(--muted-foreground);
@@ -1300,9 +1303,9 @@ footer {
 }
 .upload-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   align-items: stretch;
-  gap: clamp(28px, 5vw, 116px);
+  gap: clamp(24px, 3vw, 40px);
   margin-block: clamp(26px, 4.5svh, 62px) var(--gap);
 }
 .upload-panel {
@@ -1325,11 +1328,29 @@ footer {
   gap: 0.65em;
 }
 .drop-zone {
-  border: 1.5px dashed var(--input);
+  border: 2px dashed var(--primary);
   border-radius: calc(var(--panel-radius) - 6px);
   background: var(--background);
 }
+.file-formats {
+  font-size: 0.94em;
+  text-wrap: balance;
+}
+.drop-zone h2 {
+  text-wrap: balance;
+}
+.upload-progress progress {
+  width: min(100%, 320px);
+  height: 12px;
+  margin-block: 12px;
+  accent-color: var(--primary);
+}
+.upload-progress p {
+  max-width: 34ch;
+  text-wrap: balance;
+}
 .drop-zone[data-dragging="true"] {
+  border-style: solid;
   border-color: var(--primary);
   background: var(--secondary);
 }
@@ -1348,7 +1369,7 @@ footer {
   height: 48%;
 }
 .upload-content h2 {
-  font-size: clamp(22px, 2.05vw, 46px);
+  font-size: clamp(21px, 2vw, 26px);
   line-height: 1.17;
   letter-spacing: -0.035em;
 }
@@ -1359,8 +1380,9 @@ footer {
   font-size: 0.89em;
 }
 .upload-checks {
-  align-self: center;
-  padding-block: 1.1em;
+  padding: clamp(20px, 2.5vw, 32px);
+  background: var(--secondary);
+  border-radius: var(--panel-radius);
 }
 .upload-checks .eyebrow {
   margin-bottom: 0.9em;
@@ -1375,11 +1397,12 @@ footer {
   gap: 1em;
 }
 .upload-check {
-  margin-block: clamp(18px, 2.9svh, 46px);
+  margin-block: 24px;
   --tint: var(--primary);
 }
 .upload-check .skill-icon {
-  width: 3.15em;
+  background: var(--card);
+  width: 44px;
 }
 .upload-check h3 {
   font-size: 1.21em;
@@ -1394,13 +1417,14 @@ footer {
   gap: 0.65em;
 }
 .speaker-note {
-  padding-top: 1.2em;
-  border-top: 1px solid var(--border);
+  padding-top: 16px;
+  border-top: 1px solid var(--sage);
   color: var(--primary-hover);
 }
 .upload-privacy {
-  padding-block: 0.8em;
-  max-width: 104ch;
+  padding-block: 12px;
+  max-width: 92ch;
+  line-height: 1.65;
 }
 .speaker-note svg,
 .upload-privacy svg {
@@ -1410,6 +1434,7 @@ footer {
   color: var(--primary);
 }
 .upload-preview {
+  padding: 12px;
   gap: 1.6em;
   justify-content: space-between;
 }
@@ -1446,11 +1471,17 @@ footer {
   font-size: 0.9em;
 }
 .file-info button {
-  padding: 0.55em;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
   border-radius: 50%;
   background: var(--secondary);
 }
 .upload-actions {
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
   flex-wrap: wrap;
 }
 .upload-actions button:disabled {
@@ -1458,7 +1489,7 @@ footer {
   cursor: not-allowed;
 }
 .upload-progress > svg {
-  margin-bottom: 1.6em;
+  margin-bottom: 12px;
 }
 .upload-panel .upload-error {
   color: var(--destructive);
@@ -1480,9 +1511,7 @@ footer {
     grid-template-columns: minmax(0, 1fr);
     gap: 1.2em;
   }
-  .upload-checks {
-    padding-block: 0.55em;
-  }
+
   .drop-zone,
   .upload-progress {
     min-height: 320px;
